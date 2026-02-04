@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>TV SHOWEZ | Where Rage Meets Rhythm</title>
+    <meta name="description" content="TV SHOWEZ isn't just music—it's a movement. Raw emotion meets unfiltered sound.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="cinematic.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Cinematic Background GIF -->
+    <div class="video-bg-container">
+        <div class="video-overlay"></div>
+        <img src="0F1954C9-B9E2-4049-A000-727D96217576-633-000000284D96BA48.GIF" alt="Background" class="bg-video">
+    </div>
+
+
+
+    <!-- Sticky Navigation with mix-blend-difference -->
+    <nav class="cinematic-nav">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span class="live-dot"></span>
+                TV SHOWEZ
+            </div>
+            <div class="nav-links">
+                <a href="#tracks">TRACKS</a>
+                <a href="#visuals">VISUALS</a>
+                <a href="#about">ABOUT</a>
+                <a href="#live">LIVE</a>
+            </div>
+            <a href="https://music.apple.com/us/album/rage-on-no-rest-for-the-wicked/1685034281" target="_blank"
+                class="nav-cta">
+                EXPERIENCE NOW
+            </a>
+        </div>
+    </nav>
+
+    <!-- 3D Rolodex Hero -->
+    <section class="hero-3d">
+        <div class="hero-background-text">TV SHOWEZ</div>
+
+        <div class="cube-perspective">
+            <div class="cube-wrapper">
+                <!-- Front Face -->
+                <div class="cube-face cube-front">
+                    <img src="album_starstruck.png" alt="STVRSTRUCK">
+                    <h2 class="cube-title">STVRSTRUCK</h2>
+                </div>
+
+                <!-- Bottom Face -->
+                <div class="cube-face cube-bottom">
+                    <img src="album_supernova.png" alt="SUPERNOVA">
+                    <h2 class="cube-title">SUPERNOVA</h2>
+                </div>
+
+                <!-- Back Face -->
+                <div class="cube-face cube-back">
+                    <img src="album_barnburner.png" alt="BARNBURNER!">
+                    <h2 class="cube-title">BARNBURNER!</h2>
+                </div>
+
+                <!-- Top Face -->
+                <div class="cube-face cube-top">
+                    <img src="album_fiesta.png" alt="FIESTA!">
+                    <h2 class="cube-title">FIESTA!</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-tagline">WHERE RAGE MEETS RHYTHM</div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="case-studies" id="tracks">
+        <div class="container">
+            <h2 class="section-header">THE LATEST DROP</h2>
+
+            <!-- Featured Release -->
+            <div class="featured-release">
+                <div class="window-controls">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <img src="album_cutthescene.png" alt="CUT the SCENE!">
+                <div class="release-info">
+                    <h3>CUT THE SCENE!</h3>
+                    <p>FEAT. RILOXD • SINGLE • 2024</p>
+                    <a href="https://music.apple.com/us/album/rage-on-no-rest-for-the-wicked/1685034281" target="_blank"
+                        class="glass-btn">
+                        STREAM NOW
+                    </a>
+                </div>
+            </div>
+
+            <!-- Grid Releases -->
+            <div class="releases-grid">
+                <div class="release-card">
+                    <img src="album_starstruck.png" alt="STVRSTRUCK">
+                    <div class="card-overlay">
+                        <h4>STVRSTRUCK</h4>
+                        <p>EP • 2024</p>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <img src="album_supernova.png" alt="SUPERNOVA">
+                    <div class="card-overlay">
+                        <h4>SUPERNOVA</h4>
+                        <p>SINGLE • 2024</p>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <img src="album_barnburner.png" alt="BARNBURNER!">
+                    <div class="card-overlay">
+                        <h4>BARNBURNER!</h4>
+                        <p>SINGLE • 2024</p>
+                    </div>
+                </div>
+
+                <div class="release-card">
+                    <img src="album_fiesta.png" alt="FIESTA!">
+                    <div class="card-overlay">
+                        <h4>FIESTA!</h4>
+                        <p>FEAT. RILOXD • 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visuals Gallery -->
+    <section class="visuals-section" id="visuals">
+        <div class="container">
+            <h2 class="section-header">VISUALS</h2>
+            <p class="section-subtitle">THE RAW AESTHETIC</p>
+
+            <div class="visuals-bento">
+                <!-- Featured Portrait -->
+                <div class="visual-featured">
+                    <img src="artist_portrait_1.jpg" alt="TV SHOWEZ Identity System">
+                    <div class="glass-overlay">
+                        <span class="visual-label">IDENTITY SYSTEM</span>
+                    </div>
+                </div>
+
+                <!-- Video Thumbnails -->
+                <div class="visual-item">
+                    <img src="album_starstruck.png" alt="STVRSTRUCK Visual">
+                    <div class="glass-overlay">
+                        <div class="play-icon-cinema">▶</div>
+                        <span class="visual-label">STVRSTRUCK</span>
+                    </div>
+                </div>
+
+                <div class="visual-item">
+                    <img src="album_supernova.png" alt="SUPERNOVA Visual">
+                    <div class="glass-overlay">
+                        <div class="play-icon-cinema">▶</div>
+                        <span class="visual-label">SUPERNOVA</span>
+                    </div>
+                </div>
+
+                <div class="visual-item">
+                    <img src="album_barnburner.png" alt="BARNBURNER! Visual">
+                    <div class="glass-overlay">
+                        <div class="play-icon-cinema">▶</div>
+                        <span class="visual-label">BARNBURNER!</span>
+                    </div>
+                </div>
+
+                <div class="visual-item">
+                    <img src="album_fiesta.png" alt="FIESTA! Visual">
+                    <div class="glass-overlay">
+                        <div class="play-icon-cinema">▶</div>
+                        <span class="visual-label">FIESTA!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container-narrow">
+            <div class="glass-card">
+                <h2 class="section-header">THE SOUND BEHIND THE NAME</h2>
+                <p class="about-text">
+                    TV SHOWEZ ISN'T JUST MUSIC—IT'S A MOVEMENT. RAW EMOTION MEETS UNFILTERED SOUND.
+                    NO COMPROMISE, JUST RAGE AND RHYTHM FORGED INTO SOMETHING YOU'VE NEVER HEARD BEFORE.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="newsletter-section" id="subscribe">
+        <div class="purple-glow"></div>
+        <div class="container-narrow">
+            <h2 class="section-header">STAY IN THE LOOP</h2>
+            <p class="newsletter-subtitle">EXCLUSIVE DROPS, BEHIND-THE-SCENES, AND EARLY ACCESS</p>
+            <form class="newsletter-form-cinema">
+                <input type="email" placeholder="YOUR@EMAIL.COM" class="glass-input" required>
+                <button type="submit" class="gradient-btn">JOIN NOW</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cinematic-footer">
+        <div class="container">
+            <div class="footer-massive-text">TV SHOWEZ</div>
+
+            <div class="footer-content">
+                <div class="footer-social">
+                    <a href="#" aria-label="Spotify">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                        </svg>
+                    </a>
+                    <a href="https://music.apple.com/us/album/rage-on-no-rest-for-the-wicked/1685034281" target="_blank"
+                        aria-label="Apple Music">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.994 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043-.901-.592-1.925-.903-3.045-.903-1.041 0-2.025.232-2.947.69-.893.447-1.648 1.072-2.255 1.883C13.42 1.25 12.78.583 12.01.127c-.866-.515-1.845-.771-2.935-.771-1.198 0-2.289.305-3.24.87-1.09.645-1.902 1.57-2.434 2.792C2.706 4.283 2.47 5.682 2.47 7.308c0 1.584.258 3.042.774 4.35.441 1.115 1.057 2.104 1.848 2.955.732.787 1.53 1.42 2.392 1.895.873.48 1.768.732 2.678.732 1.05 0 1.977-.243 2.768-.726.757-.463 1.372-1.095 1.838-1.89.433-.736.65-1.56.65-2.456V3.868h3.905c0 .744.168 1.43.504 2.04.332.603.784 1.084 1.346 1.434.568.354 1.19.532 1.86.532.67 0 1.292-.178 1.86-.532.562-.35 1.014-.831 1.346-1.434.336-.61.504-1.296.504-2.04v-2.214z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-legal">
+                    <span>© 2026 TV SHOWEZ</span>
+                    <span>•</span>
+                    <span>NYC / LA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cinematic.js"></script>
+</body>
+
+</html>

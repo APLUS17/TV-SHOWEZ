@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV SHOWEZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="retro.css">
+</head>
+
+<body>
+    <!-- Background GIF -->
+    <div class="video-container">
+        <img src="0F1954C9-B9E2-4049-A000-727D96217576-633-000000284D96BA48.GIF" alt="Background" class="bg-video">
+        <div class="video-overlay"></div>
+    </div>
+
+
+    <!-- CRT Screen Effect -->
+    <div class="crt-effect"></div>
+    <div class="scanlines"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-left">
+                <div class="main-logo">
+                    <h1 class="glitch-text" data-text="TV SHOWEZ">TV SHOWEZ</h1>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <!-- Empty - reserved for future controls -->
+            </div>
+
+            <div class="nav-right">
+                <button class="menu-btn" id="menuBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="#ff0d0d"></path>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- CRT Monitor -->
+        <div class="crt-monitor">
+            <div class="crt-frame">
+                <!-- Rabbit Ear Antennas -->
+                <div class="antenna-left"></div>
+                <div class="antenna-right"></div>
+
+                <!-- Physical TV Details -->
+                <div class="speaker-grill"></div>
+
+                <!-- Channel Control Knob -->
+                <div class="knob-container">
+                    <div class="knob-label">CH</div>
+                    <button class="physical-knob channel-knob" id="channelKnob">
+                        <div class="knob-indicator"></div>
+                        <div class="knob-grip"></div>
+                    </button>
+                    <div class="knob-arrows">
+                        <div class="arrow-up" id="channelUp">▲</div>
+                        <div class="arrow-down" id="channelDown">▼</div>
+                    </div>
+                </div>
+
+
+                <div class="crt-bezel">
+
+                    <div class="crt-screen">
+                        <!-- Static Layer -->
+                        <div class="tv-static" id="tvStatic"></div>
+
+                        <!-- On-Screen Channel Display -->
+                        <div class="on-screen-channel" id="onScreenChannel">
+                            <span class="ch-label">CH</span>
+                            <span class="ch-number" id="channelNumOS">01</span>
+                        </div>
+
+                        <div class="screen-content">
+                            <!-- Full-Screen Album Art -->
+                            <div class="fullscreen-art">
+                                <img src="album_rage.png" alt="Album Art" id="albumArt">
+                            </div>
+
+                            <!-- Retro Pattern Overlay -->
+                            <div class="pixel-pattern"></div>
+
+                        </div>
+
+                        <!-- Screen Effects -->
+                        <div class="screen-glare"></div>
+                        <div class="screen-noise"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgAudio" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <script src="retro.js"></script>
+</body>
+
+</html>

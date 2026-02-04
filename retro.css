@@ -1,0 +1,757 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-red: #ff0d0d;
+    --primary-yellow: #fffc40;
+    --dark-bg: #0f0f0f;
+    --gray-dark: #212121;
+    --gray-medium: #454447;
+    --gray-light: #858585;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: #000;
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Video Background */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    filter: saturate(1.5) contrast(1.2);
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: 1;
+}
+
+/* CRT Screen Effects */
+.crt-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px);
+    animation: flicker 0.15s infinite;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    background: repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, 0.03),
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px,
+            transparent 3px);
+}
+
+@keyframes flicker {
+
+    0%,
+    100% {
+        opacity: 0.97;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Navigation */
+.main-nav {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.nav-left,
+.nav-right {
+    flex: 0 1 200px;
+}
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Main Logo in Nav */
+.main-logo {
+    display: flex;
+    align-items: center;
+}
+
+.main-logo .glitch-text {
+    font-size: 20px;
+    background: linear-gradient(0deg, var(--primary-red) 29%, var(--primary-yellow) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 15px rgba(255, 13, 13, 0.5);
+    letter-spacing: 0.12em;
+    animation: glitch 3s infinite;
+    margin: 0;
+}
+
+@keyframes glitch {
+
+    0%,
+    90%,
+    100% {
+        transform: translate(0);
+    }
+
+    92% {
+        transform: translate(-2px, 2px);
+    }
+
+    94% {
+        transform: translate(2px, -2px);
+    }
+
+    96% {
+        transform: translate(-2px, -2px);
+    }
+}
+
+/* Menu Button */
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid var(--gray-medium);
+    color: var(--white);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.menu-btn:hover {
+    border-color: var(--primary-red);
+}
+
+.menu-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* TV Static & Pinch Effect */
+.tv-static {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 8;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.crt-screen.switching .tv-static {
+    opacity: 0.8;
+    animation: staticNoise 0.1s infinite;
+}
+
+.crt-screen.switching .screen-content {
+    animation: pinchEffect 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes staticNoise {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -5%);
+    }
+
+    20% {
+        transform: translate(-10%, 5%);
+    }
+
+    30% {
+        transform: translate(5%, -10%);
+    }
+
+    40% {
+        transform: translate(-5%, 15%);
+    }
+
+    50% {
+        transform: translate(-10%, 5%);
+    }
+
+    60% {
+        transform: translate(15%, 0);
+    }
+
+    70% {
+        transform: translate(0, 10%);
+    }
+
+    80% {
+        transform: translate(-15%, 0);
+    }
+
+    90% {
+        transform: translate(10%, 5%);
+    }
+}
+
+@keyframes pinchEffect {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    45% {
+        transform: scale(1.1, 0.01);
+        opacity: 0.8;
+        filter: brightness(5);
+    }
+
+    55% {
+        transform: scale(1.1, 0.01);
+        opacity: 0.8;
+        filter: brightness(5);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* On-Screen Channel Display */
+.on-screen-channel {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Press Start 2P', cursive;
+    color: #00ff00;
+    /* Classic green CRT text */
+    text-shadow:
+        0 0 10px rgba(0, 255, 0, 0.8),
+        0 0 20px rgba(0, 255, 0, 0.5);
+    filter: blur(0.3px);
+    /* Slight CRT blur */
+    pointer-events: none;
+}
+
+.ch-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.ch-number {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* CRT Monitor */
+.crt-monitor {
+    width: 100%;
+    height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 40px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 100;
+}
+
+/* Picture-in-Picture Mode */
+.crt-monitor.pip-mode {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    height: 260px;
+    padding-top: 0;
+    z-index: 1000;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.crt-monitor.pip-mode .crt-frame {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    padding: 18px;
+    /* Uniform padding for PiP */
+}
+
+.crt-monitor.pip-mode .antenna-left,
+.crt-monitor.pip-mode .antenna-right {
+    transform: scale(0.6) !important;
+}
+
+.crt-monitor.pip-mode .antenna-left {
+    top: -100px;
+    left: 25%;
+}
+
+.crt-monitor.pip-mode .antenna-right {
+    top: -100px;
+    right: 25%;
+}
+
+/* Hide knobs and speaker in PiP mode */
+.crt-monitor.pip-mode .knob-container,
+.crt-monitor.pip-mode .speaker-grill,
+.crt-monitor.pip-mode .crt-frame::before,
+.crt-monitor.pip-mode .crt-frame::after {
+    display: none;
+}
+
+/* Scale down on-screen channel display */
+.crt-monitor.pip-mode .on-screen-channel {
+    top: 10px;
+    right: 12px;
+    gap: 3px;
+}
+
+.crt-monitor.pip-mode .ch-label {
+    font-size: 8px;
+}
+
+.crt-monitor.pip-mode .ch-number {
+    font-size: 10px;
+}
+
+.crt-frame {
+    width: 700px;
+    height: 520px;
+    background: linear-gradient(145deg, #3a3a3a 0%, #1a1a1a 100%);
+    /* Metallic wood grain look */
+    border-radius: 15px;
+    padding: 25px 80px 25px 25px;
+    /* Leave space for knobs on the right */
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.1),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+        0 40px 100px rgba(0, 0, 0, 0.9);
+    position: relative;
+    border: 4px solid #1a1a1a;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Rabbit Ear Antennas */
+.antenna-left,
+.antenna-right {
+    position: absolute;
+    width: 6px;
+    height: 180px;
+    background: linear-gradient(to bottom, #888 0%, #333 100%);
+    border-radius: 3px;
+    top: -160px;
+    box-shadow:
+        inset 1px 0 0 rgba(255, 255, 255, 0.3),
+        2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.antenna-left {
+    left: 30%;
+    transform: rotate(-25deg);
+    transform-origin: bottom center;
+}
+
+.antenna-right {
+    right: 30%;
+    transform: rotate(25deg);
+    transform-origin: bottom center;
+}
+
+.antenna-left::before,
+.antenna-right::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, #ff0d0d 0%, #cc0000 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 13, 13, 0.8);
+}
+
+/* Physical TV Knobs */
+.crt-frame::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #2a2a2a, #0a0a0a);
+    border-radius: 50%;
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.2),
+        0 4px 8px rgba(0, 0, 0, 0.5);
+    border: 2px solid #333;
+}
+
+.crt-frame::before {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 110px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #2a2a2a, #0a0a0a);
+    border-radius: 50%;
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.2),
+        0 4px 8px rgba(0, 0, 0, 0.5);
+    border: 2px solid #333;
+}
+
+/* Channel Knob Container */
+.knob-container {
+    position: absolute;
+    right: 10px;
+    bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.knob-label {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.physical-knob {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 35% 35%, #3a3a3a, #0f0f0f);
+    border: 3px solid #222;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    box-shadow:
+        inset -2px -2px 8px rgba(0, 0, 0, 0.8),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.1),
+        0 6px 12px rgba(0, 0, 0, 0.6);
+    transition: all 0.1s ease;
+}
+
+.physical-knob:active {
+    transform: scale(0.95);
+    box-shadow:
+        inset -1px -1px 4px rgba(0, 0, 0, 0.8),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.knob-indicator {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 12px;
+    background: var(--primary-red);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(255, 13, 13, 0.8);
+}
+
+.knob-grip {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg,
+            #1a1a1a 0deg 10deg,
+            #2a2a2a 10deg 20deg);
+}
+
+.knob-arrows {
+    display: flex;
+    gap: 4px;
+    font-size: 10px;
+    color: #666;
+}
+
+.arrow-up,
+.arrow-down {
+    cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.arrow-up:hover,
+.arrow-down:hover {
+    color: var(--primary-red);
+}
+
+
+/* Speaker Grill */
+.speaker-grill {
+    position: absolute;
+    right: 20px;
+    bottom: 40px;
+    width: 40px;
+    height: 150px;
+    background: repeating-linear-gradient(transparent,
+            transparent 4px,
+            #111 4px,
+            #111 6px);
+    opacity: 0.5;
+}
+
+.crt-bezel {
+    width: 100%;
+    height: 100%;
+    background: #0f0f0f;
+    border-radius: 20px;
+    padding: 15px;
+    position: relative;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 1);
+    border: 2px solid #222;
+}
+
+.crt-screen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 40px;
+    /* More rounded retro corners */
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.8);
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Full-Screen Album Art */
+.fullscreen-art {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.fullscreen-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Fill screen like a TV broadcast */
+    display: block;
+}
+
+
+/* Pixel Pattern */
+.pixel-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 126 126' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h126v126H0z' fill='none'/%3E%3Cpath d='M63 0h63v63H63z' fill='%23fff' fill-opacity='0.02'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Screen Effects */
+.screen-glare {
+    position: absolute;
+    top: -200%;
+    left: -200%;
+    width: 400%;
+    height: 400%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='paint0_radial' cx='0' cy='0' r='1'%3E%3Cstop stop-color='white' stop-opacity='0.1'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='100' fill='url(%23paint0_radial)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    animation: moveGlare 20s linear infinite;
+}
+
+@keyframes moveGlare {
+    0% {
+        transform: translate(-8%, 20.5%);
+    }
+
+    100% {
+        transform: translate(-12%, 18%);
+    }
+}
+
+.screen-noise {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    animation: noise 0.2s infinite;
+}
+
+@keyframes noise {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -5%);
+    }
+
+    20% {
+        transform: translate(-10%, 5%);
+    }
+
+    30% {
+        transform: translate(5%, -10%);
+    }
+
+    40% {
+        transform: translate(-5%, 15%);
+    }
+
+    50% {
+        transform: translate(-10%, 5%);
+    }
+
+    60% {
+        transform: translate(15%, 0);
+    }
+
+    70% {
+        transform: translate(0, 10%);
+    }
+
+    80% {
+        transform: translate(-15%, 0);
+    }
+
+    90% {
+        transform: translate(10%, 5%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-nav {
+        padding: 20px;
+    }
+
+    .screen-content {
+        padding: 40px 20px;
+        min-height: 500px;
+    }
+
+    .glitch-text {
+        font-size: 24px;
+    }
+
+    .music-player {
+        padding: 20px;
+    }
+
+    .player-art img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .menu-options {
+        grid-template-columns: 1fr;
+    }
+
+    .logo img {
+        height: 30px;
+    }
+
+    .menu-btn {
+        font-size: 10px;
+        padding: 10px 16px;
+    }
+}
